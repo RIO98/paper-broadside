@@ -28,7 +28,7 @@ Source: https://github.com/Simon-leong/TED-TTS. README states Apache-2.0. Only t
   133:         return best_head, best_idx
   134: 
   135:     def _select_best_head_loglik(self, prior, attention_heads):
-  136:         """Step 2 (log-likelihood variant): score = sum(head[j] * log(prior[j]).
+  136:         """Step 2 (log-likelihood variant): score = sum(head[j] * log(prior[j])).
   137: 
   138:         This is the negative cross-entropy between the head distribution and
   139:         the prior.
