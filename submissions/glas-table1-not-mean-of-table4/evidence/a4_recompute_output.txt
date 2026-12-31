@@ -26,6 +26,64 @@
     CFS-FGP   0.9526 0.3327 0.2818 0.4342
     ManiFest  0.9543 0.1893 0.2532 0.3446
     SDGAN-GL  0.9455 0.4035 0.3244 0.5530
+    Uvcgan    0.9362 0.2375 0.2889 0.4522
+    DCNP      0.9479 0.2580 0.3065 0.4367
+    CMOS-GAN  0.9190 0.4762 0.4947 0.6051
+    GLAS      0.9668 0.1283 0.1650 0.2727
+  Abstract claims (as printed): FSIM +0.0126, alex -0.0610, squeeze -0.0883, vgg -0.0719
+  vs fixed ManiFest (2nd-best by average):   FSIM +0.0126  alex 0.0610  squeeze 0.0883  vgg 0.0719
+  vs per-dataset best competitor (FSIM):   gains = 0.0087, 0.0120, 0.0108, 0.0046, 0.0101  avg = 0.0092  min = 0.0046
+
+  Hypothetical: replace the 4 mismatching Table-1 cells by mean(Table 4), recompute headline numbers
+    corrected GLAS avg: FSIM 0.9648  alex 0.1363  squeeze 0.1670  vgg 0.2727
+    vs ManiFest:        FSIM +0.0105  alex 0.0530  squeeze 0.0863  vgg 0.0719
+    WildSketch FSIM corrected = 0.9393; ManiFest WildSketch FSIM = 0.9393
+
+=== Table 2 ablation averages claimed in Sec 4.3 ===
+  S4 vs S1: FSIM +0.0224 (paper 0.0224) | alex 0.0664 (0.0664) | squeeze 0.0855 (0.0855) | vgg 0.0954 (paper 0.0854)
+  S6 vs S4: FSIM +0.0045 (paper 0.0045) | alex 0.0081 (0.0081) | squeeze 0.0105 (0.0105) | vgg 0.0106 (paper 0.0206)
+  S6 row == Table 1 GLAS row: True
+
+=== Table 3 loss ablation averages claimed in Sec 4.4 ===
+  S4' vs S4: FSIM drop 0.0070 (paper 0.0072) | alex 0.0066 (0.0066) | squeeze 0.0061 (0.0061) | vgg 0.0161 (0.0161)
+  S6' vs S6: FSIM drop 0.0031 (paper 0.0025) | alex 0.0081 (0.0081) | squeeze 0.0026 (0.0026) | vgg 0.0036 (paper 0.0056)
+
+=== Table 4 N1 -> N3 (Sec 4.5: FSIM avg decrease 0.0036; LPIPS avg increase 0.0198, 0.0164, 0.0312) ===
+  FSIM     N1-N3 avg = 0.0036
+  alex     N3-N1 avg = 0.0198
+  squeeze  N3-N1 avg = 0.0164
+  vgg      N3-N1 avg = 0.0312
+
+=== Table 5 complexity ===
+  GLAS(S6) 163.9M vs ManiFest 163M; testing time 0.15s vs CFS-FGP 0.08s (text claims, not recomputed)
+=== Table 1 (GLAS row) vs mean of Table 4 (N1,N2,N3) — paper says Table 1 = average over three conditions ===
+  FSIM       CUHK        Table1=0.9613  mean(T4)=0.9613  diff=+0.0000
+  FSIM       AR          Table1=0.9738  mean(T4)=0.9738  diff=+0.0000
+  FSIM       XM2VTS      Table1=0.9864  mean(T4)=0.9864  diff=+0.0000
+  FSIM       CUFSF       Table1=0.9632  mean(T4)=0.9633  diff=-0.0001
+  FSIM       WildSketch  Table1=0.9494  mean(T4)=0.9393  diff=+0.0101  <-- MISMATCH
+  alex       CUHK        Table1=0.1108  mean(T4)=0.1108  diff=+0.0000
+  alex       AR          Table1=0.1098  mean(T4)=0.1098  diff=+0.0000
+  alex       XM2VTS      Table1=0.1151  mean(T4)=0.1451  diff=-0.0300  <-- MISMATCH
+  alex       CUFSF       Table1=0.1022  mean(T4)=0.1022  diff=+0.0000
+  alex       WildSketch  Table1=0.2036  mean(T4)=0.2136  diff=-0.0100  <-- MISMATCH
+  squeeze    CUHK        Table1=0.1185  mean(T4)=0.1185  diff=+0.0000
+  squeeze    AR          Table1=0.1175  mean(T4)=0.1175  diff=+0.0000
+  squeeze    XM2VTS      Table1=0.1450  mean(T4)=0.1455  diff=-0.0005
+  squeeze    CUFSF       Table1=0.1102  mean(T4)=0.1102  diff=+0.0000
+  squeeze    WildSketch  Table1=0.3337  mean(T4)=0.3437  diff=-0.0100  <-- MISMATCH
+  vgg        CUHK        Table1=0.2332  mean(T4)=0.2331  diff=+0.0001
+  vgg        AR          Table1=0.2219  mean(T4)=0.2219  diff=+0.0000
+  vgg        XM2VTS      Table1=0.2590  mean(T4)=0.2589  diff=+0.0001
+  vgg        CUFSF       Table1=0.2771  mean(T4)=0.2771  diff=+0.0000
+  vgg        WildSketch  Table1=0.3723  mean(T4)=0.3723  diff=+0.0000
+  cells checked: 20, mismatching beyond +-0.0006: 4
+
+=== Table 1 competitors (for 'vs second-best method' checks) ===
+  method averages over 5 datasets (FSIM / alex / squeeze / vgg):
+    CFS-FGP   0.9526 0.3327 0.2818 0.4342
+    ManiFest  0.9543 0.1893 0.2532 0.3446
+    SDGAN-GL  0.9455 0.4035 0.3244 0.5530
     Uvcgan    0.9362 0.2375 0.2739 0.4592
     DCNP      0.9479 0.2580 0.3065 0.4367
     CMOS-GAN  0.9190 0.4762 0.4947 0.6051
