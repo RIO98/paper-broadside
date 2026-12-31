@@ -1,0 +1,48 @@
+=== (a) Eq.(3): paper  D' = D + round(clip(k*dr))  vs  code  t = int(D + clip(k*dr)) ===
+      dr       k*dr  trigger       clip    paper_D   code_t  diff
+   0.200      5.000     True      5.000        125      125     0
+   0.070      1.750     True      1.750        122      121    -1
+   0.060      1.500     True      1.500        122      121    -1
+   0.030      0.750     True      0.750        121      120    -1
+   0.018      0.450     True      0.450        120      120     0
+   0.012      0.300     True      0.300        120      120     0
+   0.005      0.125    False      0.000        120      120     0
+  -0.005     -0.125    False      0.000        120      120     0
+  -0.012     -0.300     True     -0.300        120      119    -1
+  -0.018     -0.450     True     -0.450        120      119    -1
+  -0.030     -0.750     True     -0.750        119      119     0
+  -0.060     -1.500     True     -1.500        118      118     0
+  -0.070     -1.750     True     -1.750        118      118     0
+  -0.200     -5.000     True     -5.000        115      115     0
+   0.500     12.500     True     10.000        130      130     0
+  -0.500    -12.500     True    -10.000        110      110     0
+
+Normal control: dr = +0.2 -> k*dr = 5.0 exactly -> paper 125, code 125 (agree).
+Minimal counterexample (positive): dr = +0.07 -> k*dr = 1.75 -> paper 122, code 121 (code 1 token lower).
+Minimal counterexample (negative): dr = -0.018 -> k*dr = -0.45 -> paper 120 (round -> 0), code 119 (floor -> -1).
+Dead zone: |dr| <= 0.01 -> no trigger -> both unchanged.
+
+Sweep dr in (0.01, 0.40] step 0.001, count non-integer clips and how many differ:
+  dr positive: non-integer = 380, paper != code = 200, of which code lower = 200
+  dr negative: non-integer = 380, paper != code = 180, of which code lower = 180
+
+=== (b) Eq.(1): paper score = sum(pi_hat * log A)  vs  code score = sum(A_norm * log(pi_hat)) ===
+pi_hat = [0.4, 0.4, 0.2]
+Head X = [0.01, 0.79, 0.2]   Head Y = [0.35, 0.35, 0.3]
+paper Eq.(1): score(X) = -2.2582   score(Y) = -1.0807   -> argmax = Y
+code loglik : score(X) = -1.0549   score(Y) = -1.1242   -> argmax = X
+Normal control (X == Y): identical scores, same head.
+
+=== (c) Table 4 average checks ===
+mean Ours=2.9460  w/o local=6.4748  w/o EOS=5.3582  baseline=8.0108
+Ours vs w/o local : 3.5288  (paper 3.53)
+Ours vs w/o EOS   : 2.4122  (paper 2.41)
+Ours vs baseline  : 5.0648  (paper 5.07; from rounded cells this cannot reach 5.07)
+x0.75 column: Ours=3.387  w/o global EOS=1.941  -> lowest = w/o global EOS  (paper text: Ours lowest in ALL settings)
+
+=== (d) Table 5 counts ===
+ZH: 4996+4989+4980 = 14965 (paper 14,965)
+EN: 5034+5029+5029 = 15092 (paper 15,092)
+Total = 30057 (paper 30,057)
+Segments per emotion if ~4,100x3 + 800x2 per category, x 6 categories, / 7 emotions = 11,914  (3.1 says 12,000; A.3 says 1,200)
+Mean seconds per sample = 59.14*3600/30057 = 7.08
