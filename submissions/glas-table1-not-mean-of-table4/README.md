@@ -6,7 +6,7 @@ GLAS 表 1 的 WildSketch 与 XM2VTS 分数不是表 4 三种条件的平均
 
 ## 一分钟读懂
 
-论文提出把人脸草图转成照片的方法GLAS，在五个数据集上与六种方法比较（FSIM越高、LPIPS越低越好）。论文称表1是"分别用4、2、1张参考草图各做一次再取平均"。把表4的三个数平均，20个格子里16个对得上，4个对不上：数据集WildSketch的FSIM印0.9494，平均应是0.9393；XM2VTS的LPIPS印0.1151，平均应是0.1451。四处偏差都有利于新方法。摘要"FSIM至少提高0.0126"按表4重算只有0.0105。哪张表对，论文没说。
+论文提出把人脸草图转成照片的方法GLAS，在五个数据集上与六种方法比较（FSIM越高、LPIPS越低越好）。论文称表1是"用三种数量的参考草图各测一次再取平均"。把表4的三个数平均，20个格子里16个对得上，4个对不上：数据集WildSketch的FSIM印0.9494，平均应是0.9393；XM2VTS的LPIPS印0.1151，平均应是0.1451。四处偏差都有利于新方法。摘要"FSIM至少提高0.0126"按表4重算只有0.0105。哪张表对，论文没说。
 
 ## 原说法
 
@@ -26,7 +26,7 @@ ACM TOMM 2024论文§4.2引出表1时称"the experimental data is the average va
 
 ## 来源定位
 
-https://dl.acm.org/doi/full/10.1145/3672400 ACM TOMM Vol.20 Issue 10 Article 325（2024-10-29），表 1、表 4，§4.1 Experimental Settings（三种草图数量的设定）与 §4.2 Comparison with SOTAs（"average value of each metric under three conditions"），摘要；复算脚本见 evidence/a4_recompute.ps1
+https://dl.acm.org/doi/full/10.1145/3672400 ACM TOMM Vol.20 Issue 10 Article 325（2024-10-29），表 1（§4.2 Comparison with SOTAs："the experimental data is the average value of each metric under three conditions"）、表 4（§4.5 Influence of Sample Number）、§4.1 Experimental Settings（各数据集的参考草图数量：CUHK/AR/XM2VTS 为 4、2、1，CUFSF/WildSketch 为 8、4、2），摘要；复算脚本见 evidence/a4_recompute.ps1
 
 ## 调查记录
 
