@@ -10,7 +10,7 @@
 
 ## 原说法
 
-arXiv 2605.07252v1 §4.2末句："All results are mean ± std over five runs, with statistical significance assessed via the Wilcoxon signed-rank test"。表1–3、7–9、11多数列p-value行为<0.0001。
+arXiv 2605.07252v1 §4.2末句："All results are mean ± std over five runs, with statistical significance assessed via the Wilcoxon signed-rank test"。表1–3、7–9多数列p-value行为<0.0001。
 
 ## 动手核对
 
@@ -26,7 +26,7 @@ arXiv 2605.07252v1 §4.2末句："All results are mean ± std over five runs, wi
 
 ## 来源定位
 
-https://arxiv.org/html/2605.07252v1 arXiv v1（2026-05-08），§4.2 Evaluation Metrics 末句（five runs 与 Wilcoxon signed-rank test，紧接 §5 Results 之前）；表 1、表 3、表 7 的 p-value 行；Eq.(18) FGD、Eq.(19) Diversity 定义；复算脚本见 evidence/a3_recompute.ps1
+https://arxiv.org/html/2605.07252v1 arXiv v1（2026-05-08），§4.2 Evaluation Metrics 末句（five runs 与 Wilcoxon signed-rank test，紧接 §5 Results 之前）；表 1、2、3、7、8、9 的 p-value 行（其余各表无）；Eq.(18) FGD、Eq.(19) Diversity 定义；复算脚本见 evidence/a3_recompute.ps1
 
 ## 调查记录
 
@@ -49,7 +49,9 @@ https://arxiv.org/html/2605.07252v1 arXiv v1（2026-05-08），§4.2 Evaluation 
 
 ### 哪些列必然受影响
 
-集合级指标（每次运行一个值，无逐样本配对）：表 1/2/8/9 的 FGD、FGDsk、Diversity；表 3/7 的 FGD、FGDsk、Diversity。这些列的 "<0.0001" 与 "five runs" 不相容。逐样本指标（BC、MSE、LVD、FaceMSE、JRMSE、NBC）理论上可逐序列检验，但论文未说明配对单位。
+带 p-value 行的是表 1、2、3、7、8、9（逐表清点；表 4–6、10–12 没有）。
+
+集合级指标（每次运行一个值，无逐样本配对）：表 1/2/8/9 的 FGD、FGDsk、Diversity；表 3/7 的 FGD、FGDsk、Diversity。这些列的 "<0.0001" 与 "five runs" 不相容。这些集合级指标在上述各表中均未附 ±，而逐样本指标（BC、MSE、LVD、FaceMSE、JRMSE、NBC）附有 ±，与"mean ± std over five runs"的说法不一致，论文未说明原因。逐样本指标理论上可逐序列检验，但论文未说明配对单位。
 
 表 1 中本方法非最优的列（Diversity 11.970 低于 EchoMask 13.881；MSE 0.780 高于 GestureLSM 0.590）同样标 "<0.0001"，说明该行不表达方向，也未说明对照对象。
 
