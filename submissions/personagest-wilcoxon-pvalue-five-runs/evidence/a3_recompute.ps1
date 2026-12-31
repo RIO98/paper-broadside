@@ -56,7 +56,7 @@ $sum = $audio + $enc + $dec + $cmt + $srt
 "  Table 3 Ours            FGD 0.956 (x1e-3) / FGDsk 0.517 (x1e-1) / NBC 1.389 / Div 6.389"
 "  Table 4 RVQ-VAE(Ours) zero-shot  FGD 0.956 / FGDsk 5.169 / NBC 1.389 / Div 6.389  -> FGDsk 5.169 = 0.517 x 10 (scaling), OK"
 "  Table 7 Ours seen       FGD 0.179 (x1e-3) ;  Table 4 / Table 11 seen FGD 1.787  -> 10x apart, no scaling note in Table 4 caption"
-"  Table 8 Ours seen       FGD 2.475 (x1e-5) ;  Table 4 seen 0.248 -> 2.475/10 = 0.2475 -> 0.248 OK"
+"  Table 8 Ours seen       FGD 2.475 (x1e-5) ; Table 4 seen 0.248 -> 2.475/10 = 0.2475 -> 0.248 OK"
 "  Table 10 semantic Acc: GT 81.49 vs Ours 77.67 -> gap {0:N2} percentage points (text: 'less than 4%')" -f (81.49 - 77.67)
 ""
 "=== (d) Speaker-ID probe chance level (not stated in paper) ==="
