@@ -1,0 +1,34 @@
+=== (a) Wilcoxon signed-rank: exact null distribution by enumerating all 2^n sign patterns ===
+  n= 4: 2^n=    16 sign patterns | min two-sided exact p = 1.2500E-001 | min one-sided = 6.2500E-002
+  n= 5: 2^n=    32 sign patterns | min two-sided exact p = 6.2500E-002 | min one-sided = 3.1250E-002
+  n= 6: 2^n=    64 sign patterns | min two-sided exact p = 3.1250E-002 | min one-sided = 1.5625E-002
+  n= 8: 2^n=   256 sign patterns | min two-sided exact p = 7.8125E-003 | min one-sided = 3.9063E-003
+  n=10: 2^n=  1024 sign patterns | min two-sided exact p = 1.9531E-003 | min one-sided = 9.7656E-004
+  n=14: 2^n= 16384 sign patterns | min two-sided exact p = 1.2207E-004 | min one-sided = 6.1035E-005
+  n=15: 2^n= 32768 sign patterns | min two-sided exact p = 6.1035E-005 | min one-sided = 3.0518E-005
+  -> At n = 5 the smallest two-sided exact p is 2/32 = 0.0625 (one-sided 0.03125). p < 0.0001 is unattainable.
+  -> Two-sided p < 0.0001 first becomes possible at n = 15 (2/32768 = 6.1e-5); one-sided at n = 14.
+
+  Normal approximation at n = 5, all differences same sign (W+ = 0):
+     mu = 7.50, sigma = 3.7081, |z| = 2.0226, two-sided p ~ 0.0431  (approximation is unreliable at n=5; still far above 0.0001)
+
+=== (b) Runtime shares (Table 6, seconds per second of motion, A100) ===
+  sum of listed components = 0.03945  (Table 6 Total = 0.038)
+  CMT / Total = 69.6%   (text: ~60%)
+  SRT / Total = 24.5%   (text: ~21%)
+  CMT / sum  = 67.0%;  SRT / sum = 23.6%
+  text 60% + 21% = 81%; residual 19% would be 0.0072 s/s, but encoders+audio+decoders total only 0.0037 s/s (9.7%)
+
+=== (c) Cross-table consistency ===
+  Table 1 Ours zero-shot  FGD 2.311 / FGDsk 2.660 / BC 0.826+-0.040 / Div 11.970
+  Table 4 Ours zero-shot  FGD 2.311 / FGDsk 2.660 / BC 0.826+-0.040 / Div 11.970   -> identical
+  Table 12(a) (0.6,0.4)   FGD 2.311 / Div 11.970 / LVD 4.63 ; (b) r=0.2 FGD 2.311   -> identical to Table 1
+  Table 3 Ours            FGD 0.956 (x1e-3) / FGDsk 0.517 (x1e-1) / NBC 1.389 / Div 6.389
+  Table 4 RVQ-VAE(Ours) zero-shot  FGD 0.956 / FGDsk 5.169 / NBC 1.389 / Div 6.389  -> FGDsk 5.169 = 0.517 x 10 (scaling), OK
+  Table 7 Ours seen       FGD 0.179 (x1e-3) ;  Table 4 / Table 11 seen FGD 1.787  -> 10x apart, no scaling note in Table 4 caption
+  Table 8 Ours seen       FGD 2.475 (x1e-5) ;  Table 4 seen 0.248 -> 2.475/10 = 0.2475 -> 0.248 OK
+  Table 10 semantic Acc: GT 81.49 vs Ours 77.67 -> gap 3.82 percentage points (text: 'less than 4%')
+
+=== (d) Speaker-ID probe chance level (not stated in paper) ===
+  BEAT2 has 25 speakers; 20 used for train/val, 5 held out. Uniform-guess chance: 1/20 = 5.0% or 1/25 = 4.0% or 1/5 = 20.0%.
+  Table 5 Content->All: Ours 12.1, w/o L_cl 9.7, w/o both 17.6. Style->All: Ours 78.9.
